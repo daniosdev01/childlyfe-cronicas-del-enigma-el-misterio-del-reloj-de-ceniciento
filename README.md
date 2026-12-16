@@ -5,7 +5,7 @@ Portal web interactivo de **Las Crónicas del Enigma** (ChildLyfe) y aventura gr
 ## Estructura de rutas (Multi-Page App)
 
 - `/` (`index.html` -> `dist/index.html`): Página principal de elección de libro de **Las Crónicas del Enigma** (`https://cronicas-del-enigma.childlyfe.com`).
-- `/el-misterio-del-reloj-de-ceniciento/` (`el-misterio-del-reloj-de-ceniciento/index.html` -> `dist/el-misterio-del-reloj-de-ceniciento/index.html`): Aventura gráfica interactiva completa de **El Misterio del Reloj de Ceniciento** (`https://cronicas-del-enigma.childlyfe.com/el-misterio-del-reloj-de-ceniciento`), compatible con los parámetros `?mission=1..6` de los códigos QR del libro físico.
+- `/el-misterio-del-reloj-de-ceniciento/` (`el-misterio-del-reloj-de-ceniciento/index.html` -> `dist/el-misterio-del-reloj-de-ceniciento/index.html`): Aventura gráfica interactiva completa de **El Misterio del Reloj de Ceniciento** (`https://cronicas-del-enigma.childlyfe.com/el-misterio-del-reloj-de-ceniciento`), con desbloqueo de misiones mediante códigos QR con parámetro opaco `?sello=<clave>` (verificado por hash SHA-256).
 
 ## Requisitos
 

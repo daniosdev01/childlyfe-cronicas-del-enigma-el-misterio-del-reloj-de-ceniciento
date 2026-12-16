@@ -10,10 +10,13 @@ import {
   createDefaultProgress,
   decodeCaesarShift,
   getNextUnsolvedMission,
+  hashMissionSeal,
   isAllMissionsSolved,
   isAutostartParam,
   isMissionAvailable,
   isValidSubscriberEmail,
+  MISSION_SEAL_HASH_MAP,
+  MISSION_URL_PARAM,
   normalizeSubscriberEmail,
   parseTallySubmittedMessage,
   parseUrlMissionParam,
@@ -86,15 +89,23 @@ test('Mission 6 emblem sequence requires Pluma -> Llave -> Reloj -> Cuervo', () 
   assert.equal(validateMission6Emblems(['pluma', 'llave', 'reloj']), false);
 });
 
-test('URL parameter parsers handle ?mision=1..6 and ?autostart=1 safely', () => {
-  assert.equal(parseUrlMissionParam('?mision=1'), 1);
-  assert.equal(parseUrlMissionParam('?mision=6'), 6);
-  assert.equal(parseUrlMissionParam('?mision=0'), null);
-  assert.equal(parseUrlMissionParam('?mision=7'), null);
-  assert.equal(parseUrlMissionParam('?mision=abc'), null);
+test('URL parameter parser requires opaque ?sello= token and rejects guessable ?mision=1..6', () => {
+  assert.equal(MISSION_URL_PARAM, 'sello');
+  assert.equal(Object.keys(MISSION_SEAL_HASH_MAP).length, 6);
+  assert.deepEqual(
+    Object.values(MISSION_SEAL_HASH_MAP).sort((a, b) => a - b),
+    [1, 2, 3, 4, 5, 6],
+  );
+  // Old guessable numeric query params must no longer unlock anything
+  assert.equal(parseUrlMissionParam('?mision=1'), null);
+  assert.equal(parseUrlMissionParam('?mision=6'), null);
+  assert.equal(parseUrlMissionParam('?mission=1'), null);
+  assert.equal(parseUrlMissionParam('?sello=1'), null);
+  assert.equal(parseUrlMissionParam('?sello=invalidtoken123'), null);
   assert.equal(parseUrlMissionParam(''), null);
+  assert.equal(hashMissionSeal('test-token').length, 32);
   assert.equal(isAutostartParam('?autostart=1'), true);
-  assert.equal(isAutostartParam('?mision=2'), false);
+  assert.equal(isAutostartParam('?sello=invalidtoken123'), false);
 });
 
 test('Progress state transitions track solved missions, hints, coins, and 6/6 completion', () => {

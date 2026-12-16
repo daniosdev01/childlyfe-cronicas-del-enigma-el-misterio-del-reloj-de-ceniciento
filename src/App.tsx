@@ -208,6 +208,14 @@ export default function App() {
     setShowNewsletterGate(false);
   }, []);
 
+  // Strip opaque QR seal query param from the address bar once scanned
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.location.search) return;
+    if (parseUrlMissionParam(window.location.search)) {
+      window.history.replaceState({}, '', window.location.pathname);
+    }
+  }, []);
+
   // Persist progress in localStorage
   useEffect(() => {
     try {
