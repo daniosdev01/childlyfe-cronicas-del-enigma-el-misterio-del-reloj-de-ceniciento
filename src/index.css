@@ -1,0 +1,267 @@
+@import "tailwindcss";
+@custom-variant wide-stage (@media (min-width: 1024px), (min-width: 768px) and (min-height: 540px) and (orientation: landscape));
+
+:root {
+  --ink: #2C1E1A;
+  --parchment: #F8F4EC;
+  --parchment-warm: #E8DEC8;
+  --terracotta: #C86D51;
+  --burgundy: #5A2A27;
+  --forest: #4A6B5D;
+  --brass: #C59B27;
+  --brass-dark: #8C6914;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #211613;
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  touch-action: manipulation;
+}
+
+html:has(body[data-page="game"]),
+body[data-page="game"],
+body[data-page="game"] #root {
+  height: 100%;
+  overflow: hidden;
+  user-select: none;
+}
+
+body[data-page="portal"] {
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.font-display {
+  font-family: 'Cinzel', Georgia, 'Times New Roman', serif;
+}
+
+.font-serif-book {
+  font-family: 'Lora', Georgia, 'Times New Roman', serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Aged parchment surface texture without external images */
+.parchment-panel {
+  background-color: #F8F4EC;
+  background-image:
+    radial-gradient(circle at 18% 20%, rgba(197, 155, 39, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 82% 85%, rgba(200, 109, 81, 0.08) 0%, transparent 50%),
+    linear-gradient(180deg, #FBF8F2 0%, #EFE5D1 100%);
+  border: 2.5px solid #2C1E1A;
+  box-shadow:
+    0 12px 32px rgba(28, 18, 15, 0.35),
+    inset 0 0 0 2px rgba(197, 155, 39, 0.35);
+}
+
+.parchment-card {
+  background-color: #F4ECDC;
+  background-image: linear-gradient(180deg, #F8F4EC 0%, #E8DEC8 100%);
+  border: 2px solid #2C1E1A;
+  box-shadow:
+    0 4px 12px rgba(44, 30, 26, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.wood-plaque {
+  background: linear-gradient(180deg, #6E3934 0%, #5A2A27 55%, #461E1C 100%);
+  border: 2px solid #2C1E1A;
+  box-shadow:
+    0 4px 12px rgba(20, 10, 8, 0.4),
+    inset 0 1px 0 rgba(255, 224, 180, 0.22);
+}
+
+.brass-btn {
+  background: linear-gradient(180deg, #DFB948 0%, #C59B27 58%, #A27C17 100%);
+  border: 2px solid #2C1E1A;
+  color: #2C1E1A;
+  box-shadow:
+    0 3px 0 #2C1E1A,
+    inset 0 1px 0 rgba(255, 250, 220, 0.6);
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 120ms ease;
+}
+
+.brass-btn:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.brass-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    0 1px 0 #2C1E1A,
+    inset 0 1px 0 rgba(255, 250, 220, 0.4);
+}
+
+.burgundy-btn {
+  background: linear-gradient(180deg, #743934 0%, #5A2A27 65%, #451E1C 100%);
+  border: 2px solid #2C1E1A;
+  color: #F8F4EC;
+  box-shadow:
+    0 3px 0 #2C1E1A,
+    inset 0 1px 0 rgba(255, 225, 200, 0.22);
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 120ms ease;
+}
+
+.burgundy-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #2C1E1A;
+}
+
+/* Professor Layton style parchment scroll header banner */
+.parchment-scroll-banner {
+  background: linear-gradient(180deg, #FBF6EA 0%, #EFE2C6 65%, #E3CFAB 100%);
+  border: 2px solid #2C1E1A;
+  box-shadow:
+    0 4px 12px rgba(24, 15, 12, 0.38),
+    inset 0 0 0 1.5px rgba(197, 155, 39, 0.45);
+}
+
+/* Integrated split-screen bottom parchment dock */
+.layton-dock {
+  background: linear-gradient(180deg, #EFE2C5 0%, #E4D0AB 55%, #D9C198 100%);
+  border-top: 3px solid #2C1E1A;
+  box-shadow:
+    0 -8px 24px rgba(20, 12, 10, 0.42),
+    inset 0 2px 0 rgba(255, 248, 232, 0.65);
+}
+
+/* Burgundy teaser ribbon */
+.layton-ribbon {
+  background: linear-gradient(180deg, #7D3B35 0%, #5A2A27 60%, #441C1A 100%);
+  border: 2px solid #2C1E1A;
+  box-shadow:
+    0 4px 10px rgba(20, 10, 8, 0.4),
+    inset 0 1px 0 rgba(245, 218, 127, 0.35);
+}
+
+/* Circular top-right Layton magnifying glass button */
+.layton-magnifier-btn {
+  background: radial-gradient(circle at 35% 30%, #7C4438 0%, #4E2722 70%, #341815 100%);
+  border: 3px solid #C59B27;
+  box-shadow:
+    0 4px 12px rgba(18, 10, 8, 0.55),
+    0 0 0 2px #2C1E1A,
+    inset 0 1px 3px rgba(255, 235, 180, 0.35);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease;
+}
+
+.layton-magnifier-btn:hover {
+  transform: scale(1.06);
+  filter: brightness(1.08);
+}
+
+.layton-magnifier-btn:active {
+  transform: scale(0.96);
+}
+
+/* Immersive Victorian wooden artifact case for enigmas */
+.immersive-enigma-frame {
+  background:
+    radial-gradient(circle at 50% 18%, rgba(255, 224, 145, 0.22) 0%, transparent 62%),
+    linear-gradient(180deg, #EFE0C0 0%, #DFC89E 58%, #CFB180 100%);
+  border-top: 4px solid #2C1E1A;
+  box-shadow:
+    0 -12px 32px rgba(15, 9, 7, 0.65),
+    inset 0 3px 0 rgba(255, 245, 214, 0.72),
+    inset 0 0 28px rgba(90, 42, 39, 0.22);
+}
+
+.safe-iron-plate {
+  background: linear-gradient(180deg, #4E4A47 0%, #35312F 55%, #23201E 100%);
+  border: 2.5px solid #1B1614;
+  box-shadow:
+    0 6px 16px rgba(15, 10, 8, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 0 0 2px rgba(197, 155, 39, 0.35);
+}
+
+.marble-tablet {
+  background: linear-gradient(180deg, #FAF7F0 0%, #EAE3D2 60%, #DBD1BC 100%);
+  border: 2px solid #2C1E1A;
+  box-shadow:
+    0 4px 10px rgba(34, 24, 20, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -2px 4px rgba(90, 75, 60, 0.18);
+}
+
+.floating-comment-bubble {
+  background: linear-gradient(180deg, #FBF6EA 0%, #F2E6CD 100%);
+  border: 2.5px solid #2C1E1A;
+  box-shadow:
+    0 8px 24px rgba(15, 9, 7, 0.55),
+    inset 0 0 0 1.5px rgba(197, 155, 39, 0.55);
+}
+
+.wax-seal-badge {
+  background: radial-gradient(circle at 35% 30%, #9E3B33 0%, #6D231E 65%, #4A1411 100%);
+  border: 2px solid #2C1E1A;
+  box-shadow:
+    0 3px 8px rgba(24, 10, 8, 0.48),
+    inset 0 1px 2px rgba(255, 205, 190, 0.35);
+}
+
+@keyframes shakeGentle {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.animate-shake {
+  animation: shakeGentle 340ms ease-in-out;
+}
+
+@keyframes sealPop {
+  0% { transform: scale(0.55) rotate(-14deg); opacity: 0; }
+  70% { transform: scale(1.08) rotate(3deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.animate-seal-pop {
+  animation: sealPop 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pageWipeIn {
+  0% { opacity: 0; transform: scale(0.985); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.animate-scene-enter {
+  animation: pageWipeIn 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-shake,
+  .animate-seal-pop,
+  .animate-scene-enter {
+    animation: none !important;
+  }
+}
+
+/* Custom thin Victorian scrollbars for overflow-y modals on very small phones */
+.parchment-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.parchment-scroll::-webkit-scrollbar-track {
+  background: rgba(44, 30, 26, 0.08);
+  border-radius: 3px;
+}
+.parchment-scroll::-webkit-scrollbar-thumb {
+  background: rgba(90, 42, 39, 0.45);
+  border-radius: 3px;
+}
