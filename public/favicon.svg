@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="sealBg" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#8A352E" />
+      <stop offset="60%" stop-color="#5A2A27" />
+      <stop offset="100%" stop-color="#2C1E1A" />
+    </radialGradient>
+    <linearGradient id="brassRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7E08B" />
+      <stop offset="45%" stop-color="#C59B27" />
+      <stop offset="100%" stop-color="#8C6914" />
+    </linearGradient>
+    <linearGradient id="parchment" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FBF8F2" />
+      <stop offset="100%" stop-color="#E8DEC8" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer brass rim -->
+  <circle cx="256" cy="256" r="244" fill="url(#brassRing)" stroke="#2C1E1A" stroke-width="16" />
+
+  <!-- Deep burgundy wax seal body -->
+  <circle cx="256" cy="256" r="210" fill="url(#sealBg)" stroke="#2C1E1A" stroke-width="10" />
+
+  <!-- Inner brass compass ring -->
+  <circle cx="256" cy="256" r="176" fill="none" stroke="url(#brassRing)" stroke-width="8" stroke-dasharray="14 10" />
+  <circle cx="256" cy="256" r="154" fill="none" stroke="#F5DA7F" stroke-width="3" stroke-opacity="0.55" />
+
+  <!-- Four cardinal brass points -->
+  <g fill="url(#brassRing)">
+    <polygon points="256,52 272,92 240,92" />
+    <polygon points="256,460 272,420 240,420" />
+    <polygon points="52,256 92,240 92,272" />
+    <polygon points="460,256 420,240 420,272" />
+  </g>
+
+  <!-- Central enigma keyhole / crest -->
+  <circle cx="256" cy="214" r="62" fill="url(#brassRing)" stroke="#2C1E1A" stroke-width="10" />
+  <path
+    d="M256 172 C233 172 214 191 214 214 C214 229 222 242 234 250 L218 352 L294 352 L278 250 C290 242 298 229 298 214 C298 191 279 172 256 172 Z"
+    fill="#2C1E1A"
+    stroke="url(#parchment)"
+    stroke-width="8"
+    stroke-linejoin="round"
+  />
+
+  <!-- Inner golden spark inside keyhole -->
+  <polygon
+    points="256,192 264,208 280,216 264,224 256,240 248,224 232,216 248,208"
+    fill="#F7E08B"
+  />
+</svg>
