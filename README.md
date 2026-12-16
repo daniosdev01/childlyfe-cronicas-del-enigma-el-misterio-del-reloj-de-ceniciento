@@ -27,3 +27,8 @@ pnpm build
 ```
 
 Al ejecutar `pnpm build`, Vite genera la carpeta `dist/` lista para subir directamente a la raíz del subdominio `https://cronicas-del-enigma.childlyfe.com`.
+
+## Documentación para continuar el desarrollo
+
+- [AGENTS.md](./AGENTS.md): Reglas estrictas para agentes de desarrollo (`pnpm`, MPA, seguridad QR, build).
+- [docs/CONTINUAR_DESARROLLO.md](./docs/CONTINUAR_DESARROLLO.md): Guía completa de arquitectura, sistema de QR, cómo añadir nuevos libros y prompt para retomar el proyecto.
