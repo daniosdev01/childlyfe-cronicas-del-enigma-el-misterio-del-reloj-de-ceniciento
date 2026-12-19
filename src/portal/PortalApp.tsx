@@ -575,6 +575,18 @@ export default function PortalApp() {
             Ficha del libro
           </a>
           <span aria-hidden="true">·</span>
+          <a href="/sobre-nosotros/" className="underline underline-offset-2 hover:text-[#F5DA7F]">
+            Sobre nosotros
+          </a>
+          <span aria-hidden="true">·</span>
+          <a href="/contacto/" className="underline underline-offset-2 hover:text-[#F5DA7F]">
+            Contacto
+          </a>
+          <span aria-hidden="true">·</span>
+          <a href="/aviso-legal/" className="underline underline-offset-2 hover:text-[#F5DA7F]">
+            Aviso legal
+          </a>
+          <span aria-hidden="true">·</span>
           <a href="/privacidad/" className="underline underline-offset-2 hover:text-[#F5DA7F]">
             Política de privacidad
           </a>

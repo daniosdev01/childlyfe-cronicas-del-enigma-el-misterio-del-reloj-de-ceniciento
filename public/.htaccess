@@ -1,0 +1,25 @@
+# Las Crónicas del Enigma — Configuración estática para Hostinger (LiteSpeed / Apache)
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_mime.c>
+  AddType text/markdown;charset=UTF-8 .md
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Servir versión Markdown de la portada cuando un agente la solicita explícitamente
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteRule ^$ /index.md [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  <FilesMatch "^(index\.html|index\.md)$">
+    Header append Vary "Accept"
+    Header add Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+    Header add Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\""
+  </FilesMatch>
+</IfModule>

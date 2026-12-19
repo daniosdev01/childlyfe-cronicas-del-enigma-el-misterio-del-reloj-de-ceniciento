@@ -6,6 +6,10 @@
 - [Portal de libros](https://cronicas-del-enigma.childlyfe.com/): catálogo de la colección, formatos oficiales, nota pedagógica y preguntas frecuentes.
 - [Libro 1 · El Misterio del Reloj de Ceniciento (aventura interactiva)](https://cronicas-del-enigma.childlyfe.com/el-misterio-del-reloj-de-ceniciento/): mapa interactivo de Oakhaven con Leo Vance y Samu, 6 enigmas desbloqueados por QR y diploma oficial.
 - [Política de privacidad](https://cronicas-del-enigma.childlyfe.com/privacidad/): compromiso Zero-Data Kids (progreso solo en localStorage, sin cuentas infantiles ni anuncios, suscripción opcional solo para adultos).
+- [Sobre nosotros](https://cronicas-del-enigma.childlyfe.com/sobre-nosotros/): información sobre ChildLyfe / ChildLyfe Designs y enfoque pedagógico.
+- [Contacto](https://cronicas-del-enigma.childlyfe.com/contacto/): canal oficial (`info@childlyfe.com`) para familias, docentes y prensa.
+- [Aviso legal](https://cronicas-del-enigma.childlyfe.com/aviso-legal/): titularidad, propiedad intelectual y términos de uso.
+- [Versión Markdown de la portada](https://cronicas-del-enigma.childlyfe.com/index.md): resumen directo en Markdown para agentes.
 
 ## Ficha del Libro 1: El Misterio del Reloj de Ceniciento
 - Subtítulo: Una aventura interactiva de misterio y acertijos con retos digitales (Las Crónicas del Enigma, Libro 1).

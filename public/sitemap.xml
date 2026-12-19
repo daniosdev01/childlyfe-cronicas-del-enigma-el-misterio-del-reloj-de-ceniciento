@@ -1,6 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://cronicas-del-enigma.childlyfe.com/</loc></url>
-  <url><loc>https://cronicas-del-enigma.childlyfe.com/el-misterio-del-reloj-de-ceniciento/</loc></url>
-  <url><loc>https://cronicas-del-enigma.childlyfe.com/privacidad/</loc></url>
+  <url>
+    <loc>https://cronicas-del-enigma.childlyfe.com/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://cronicas-del-enigma.childlyfe.com/el-misterio-del-reloj-de-ceniciento/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://cronicas-del-enigma.childlyfe.com/sobre-nosotros/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://cronicas-del-enigma.childlyfe.com/contacto/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://cronicas-del-enigma.childlyfe.com/aviso-legal/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://cronicas-del-enigma.childlyfe.com/privacidad/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
 </urlset>
