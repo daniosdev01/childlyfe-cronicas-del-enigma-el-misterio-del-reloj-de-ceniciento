@@ -581,6 +581,7 @@ export const OakhavenCanvas: React.FC<OakhavenCanvasProps> = ({
         ref={canvasRef}
         onPointerDown={handleCanvasPointerDown}
         className="block w-full h-full cursor-pointer"
+        role="img"
         aria-label={
           mode === 'map'
             ? 'Mapa interactivo de Oakhaven'

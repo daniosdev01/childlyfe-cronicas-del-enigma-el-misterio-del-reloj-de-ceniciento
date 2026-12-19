@@ -1,26 +1,26 @@
 import type { MissionId } from './types';
 
 export const GAME_ASSETS = {
-  mapBg: '/src/assets/images/oakhaven_map_bg_1795634986949.jpg',
+  mapBg: '/src/assets/images/mapa-oakhaven-cronicas-del-enigma.jpg',
   scenes: {
-    1: '/src/assets/images/scene1_plaza_1795634987735.jpg',
-    2: '/src/assets/images/scene2_alley_1795634988049.jpg',
-    3: '/src/assets/images/scene3_library_1795634988930.jpg',
-    4: '/src/assets/images/scene4_workshop_1795634989126.jpg',
-    5: '/src/assets/images/scene5_fountain_1795634989417.jpg',
-    6: '/src/assets/images/scene6_tower_1795634990520.jpg',
+    1: '/src/assets/images/oakhaven-plaza-del-reloj-de-ceniciento.jpg',
+    2: '/src/assets/images/oakhaven-callejon-misterio-ceniciento.jpg',
+    3: '/src/assets/images/oakhaven-biblioteca-antigua-enigma.jpg',
+    4: '/src/assets/images/oakhaven-taller-relojero-enigma.jpg',
+    5: '/src/assets/images/oakhaven-fuente-sello-del-cuervo.jpg',
+    6: '/src/assets/images/oakhaven-torre-del-reloj-ceniciento.jpg',
   } as Record<MissionId, string>,
   portraits: {
-    leo: '/src/assets/images/leo_vance_portrait_clean_1795700463295.jpg',
-    samu: '/src/assets/images/samu_portrait_1795634991506.jpg',
+    leo: '/src/assets/images/leo-vance-retrato-detective-infantil.jpg',
+    samu: '/src/assets/images/samu-retrato-companero-de-leo-vance.jpg',
   },
   sprites: {
-    leo: '/src/assets/images/leo_vance_sprite_1795634992120.jpg',
-    samu: '/src/assets/images/samu_sprite_1795635005815.jpg',
+    leo: '/src/assets/images/leo-vance-personaje-juego-misterio.jpg',
+    samu: '/src/assets/images/samu-personaje-juego-misterio.jpg',
   },
-  sealCrest: '/src/assets/images/raven_seal_crest_1795634992644.jpg',
-  hintCoin: '/src/assets/images/raven_hint_coin_1795700466387.jpg',
-  puzzle2Engraving: '/src/assets/images/puzzle2_engraving_orig_1795634994466.jpg',
+  sealCrest: '/src/assets/images/sello-del-cuervo-plateado.jpg',
+  hintCoin: '/src/assets/images/moneda-pista-del-cuervo.jpg',
+  puzzle2Engraving: '/src/assets/images/grabado-enigma-diferencias-ceniciento.jpg',
 } as const;
 
 const imageCache = new Map<string, HTMLImageElement>();

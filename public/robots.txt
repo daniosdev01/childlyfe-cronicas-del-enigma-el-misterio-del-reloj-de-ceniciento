@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cronicas-del-enigma.childlyfe.com/sitemap.xml

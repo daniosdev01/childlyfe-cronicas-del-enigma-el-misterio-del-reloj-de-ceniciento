@@ -75,6 +75,8 @@ export default defineConfig(() => {
             import.meta.dirname,
             'el-misterio-del-reloj-de-ceniciento/index.html',
           ),
+          privacidad: path.resolve(import.meta.dirname, 'privacidad/index.html'),
+          notFound: path.resolve(import.meta.dirname, '404.html'),
         },
       },
     },

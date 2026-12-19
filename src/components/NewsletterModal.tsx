@@ -51,15 +51,28 @@ export const NewsletterModal: React.FC<NewsletterModalProps> = ({
             ¡No te pierdas la saga de Las Crónicas del Enigma!
           </h2>
           <p className="font-serif-book text-sm text-[#5A2A27] leading-snug">
-            Introduce tu email para suscribirte y recibir las novedades de la saga, o entra directamente como invitado.
+            <strong>Solo para padres, madres o tutores legales (mayores de 14 años):</strong> suscríbete para recibir novedades de la saga, o entra directamente como invitado sin facilitar ningún dato.
           </p>
         </div>
 
         {/* Official Tally Subscription Form */}
         <TallyEmbedForm
-          title="Suscripción a Las Crónicas del Enigma"
+          title="Suscripción a Las Crónicas del Enigma (para adultos y tutores)"
           onSubmitted={onSubscribe}
         />
+
+        <p className="text-[11px] font-serif-book text-[#5A2A27]/85 leading-snug">
+          Entorno seguro Zero-Data Kids. Sin cuentas infantiles ni anuncios. Al suscribirte aceptas nuestra{' '}
+          <a
+            href="/privacidad/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2 font-semibold text-[#5A2A27] hover:text-[#2C1E1A]"
+          >
+            Política de privacidad
+          </a>
+          .
+        </p>
 
         <div className="w-full flex items-center gap-2">
           <div className="h-px flex-1 bg-[#8F6A48]/35" />

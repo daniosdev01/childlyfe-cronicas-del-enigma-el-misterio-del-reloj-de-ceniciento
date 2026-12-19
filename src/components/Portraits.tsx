@@ -15,7 +15,7 @@ export const CharacterPortrait: React.FC<PortraitProps> = ({
 }) => {
   const src =
     speaker === 'leo' ? GAME_ASSETS.portraits.leo : GAME_ASSETS.portraits.samu;
-  const label = speaker === 'leo' ? 'Retrato de Leo Vance' : 'Retrato de Samu';
+  const label = speaker === 'leo' ? 'Retrato de Leo Vance, joven detective de Las Crónicas del Enigma' : 'Retrato de Samu, el compañero de Leo Vance en Las Crónicas del Enigma';
   const ringTone =
     mood === 'happy'
       ? 'ring-2 ring-[#C59B27]'
@@ -42,7 +42,7 @@ export const SealFragmentIcon: React.FC<{ className?: string }> = ({
 }) => (
   <img
     src={GAME_ASSETS.sealCrest}
-    alt="Sello del Cuervo Plateado"
+    alt="Sello del Cuervo Plateado, fragmento que se reúne al resolver los enigmas"
     referrerPolicy="no-referrer"
     className={`${className} rounded-full object-cover border border-[#2C1E1A]`}
   />
