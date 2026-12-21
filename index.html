@@ -234,6 +234,63 @@
         <p><a href="/sobre-nosotros/" style="color:#f5da7f">Sobre nosotros</a> · <a href="/contacto/" style="color:#f5da7f">Contacto</a> · <a href="/aviso-legal/" style="color:#f5da7f">Aviso legal</a> · <a href="/privacidad/" style="color:#f5da7f">Política de privacidad</a> · <a href="mailto:info@childlyfe.com" style="color:#f5da7f">info@childlyfe.com</a></p>
       </main>
     </noscript>
+    <script>
+      (() => {
+        if (
+          typeof navigator === 'undefined' ||
+          !navigator.modelContext ||
+          typeof navigator.modelContext.registerTool !== 'function'
+        ) {
+          return;
+        }
+        try {
+          navigator.modelContext.registerTool({
+            name: 'list_books',
+            description:
+              'Devuelve el catálogo de libros de la colección Las Crónicas del Enigma (ChildLyfe), incluyendo disponibilidad, formatos oficiales en Amazon (ASIN/ISBN) y enlaces.',
+            inputSchema: {
+              type: 'object',
+              properties: {},
+              additionalProperties: false,
+            },
+            execute: async () => {
+              const res = await fetch('/catalogo.json');
+              return await res.json();
+            },
+          });
+
+          navigator.modelContext.registerTool({
+            name: 'get_book_details',
+            description:
+              'Obtiene la ficha detallada, formatos en Amazon, nota pedagógica y política Zero-Data Kids de un libro de Las Crónicas del Enigma por su id.',
+            inputSchema: {
+              type: 'object',
+              properties: {
+                bookId: {
+                  type: 'string',
+                  description:
+                    'Identificador del libro (por ejemplo: el-misterio-del-reloj-de-ceniciento).',
+                },
+              },
+              required: ['bookId'],
+              additionalProperties: false,
+            },
+            execute: async (input = {}) => {
+              const res = await fetch('/catalogo.json');
+              const data = await res.json();
+              const books = Array.isArray(data.books) ? data.books : [];
+              const id = typeof input.bookId === 'string' ? input.bookId.trim() : '';
+              const found = books.find((b) => b.id === id);
+              return found
+                ? { found: true, book: found }
+                : { found: false, availableIds: books.map((b) => b.id) };
+            },
+          });
+        } catch {
+          // Silencioso en navegadores sin soporte completo de WebMCP
+        }
+      })();
+    </script>
     <script type="module" src="/src/portal/main.tsx"></script>
   </body>
 </html>

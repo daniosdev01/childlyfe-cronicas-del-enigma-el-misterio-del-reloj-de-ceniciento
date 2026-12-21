@@ -1,25 +1,101 @@
-# Las Crónicas del Enigma — Configuración estática para Hostinger (LiteSpeed / Apache)
+# =====================================================================
+# Las Crónicas del Enigma (.htaccess) — Apache / LiteSpeed (Hostinger)
+# Subdominio: https://cronicas-del-enigma.childlyfe.com
+# =====================================================================
 
+Options -Indexes
+DirectoryIndex index.html
+AddDefaultCharset UTF-8
 ErrorDocument 404 /404.html
 
-<IfModule mod_mime.c>
-  AddType text/markdown;charset=UTF-8 .md
-</IfModule>
-
+# 1. HTTPS, negociación Markdown para agentes y alias en inglés
 <IfModule mod_rewrite.c>
-  RewriteEngine On
-  # Servir versión Markdown de la portada cuando un agente la solicita explícitamente
-  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
-  RewriteRule ^$ /index.md [L]
+    RewriteEngine On
+
+    # Forzar HTTPS en origen (compatible con Apache y LiteSpeed/Hostinger)
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+    RewriteRule ^ https://cronicas-del-enigma.childlyfe.com%{REQUEST_URI} [R=301,L]
+
+    # Content Negotiation GEO: servir Markdown en la portada si el agente solicita Accept: text/markdown
+    RewriteCond %{HTTP:Accept} text/markdown [NC]
+    RewriteRule ^$ /index.md [L]
+
+    # Alias estándar en inglés para agentes IA
+    RewriteRule ^about/?$ /sobre-nosotros/ [R=301,L,NC]
+    RewriteRule ^contact/?$ /contacto/ [R=301,L,NC]
+    RewriteRule ^terms/?$ /aviso-legal/ [R=301,L,NC]
+    RewriteRule ^privacy/?$ /privacidad/ [R=301,L,NC]
 </IfModule>
 
-<IfModule mod_headers.c>
-  Header always set X-Content-Type-Options "nosniff"
-  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+# 2. Tipos MIME explícitos para SEO, GEO, MCP y fuentes autoalojadas
+<IfModule mod_mime.c>
+    AddType font/woff2 .woff2
+    AddType font/woff .woff
+    AddType text/markdown .md
+</IfModule>
 
-  <FilesMatch "^(index\.html|index\.md)$">
-    Header append Vary "Accept"
-    Header add Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
-    Header add Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\""
-  </FilesMatch>
+<Files "robots.txt">
+    ForceType text/plain
+    AddDefaultCharset UTF-8
+    <IfModule mod_headers.c>
+        Header set Content-Type "text/plain; charset=UTF-8"
+    </IfModule>
+</Files>
+
+<FilesMatch "^(index\.md|llms\.txt)$">
+    ForceType text/markdown
+    AddDefaultCharset UTF-8
+    <IfModule mod_headers.c>
+        Header set Content-Type "text/markdown; charset=UTF-8"
+        Header append Vary Accept
+    </IfModule>
+</FilesMatch>
+
+<FilesMatch "^sitemap.*\.xml$">
+    ForceType application/xml
+    <IfModule mod_headers.c>
+        Header set Content-Type "application/xml; charset=UTF-8"
+    </IfModule>
+</FilesMatch>
+
+<FilesMatch "^(catalogo|server-card)\.json$">
+    ForceType application/json
+    <IfModule mod_headers.c>
+        Header set Content-Type "application/json; charset=UTF-8"
+        Header set Access-Control-Allow-Origin "*"
+    </IfModule>
+</FilesMatch>
+
+# 3. Cabeceras de Seguridad y Privacidad Infantil (YMYL)
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+</IfModule>
+
+# 4. Compresión Gzip / Deflate
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/markdown text/css text/xml application/xml application/javascript application/json image/svg+xml
+</IfModule>
+
+# 5. Caché HTTP y cabeceras Link (RFC 8288)
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js|woff2|woff|svg|webp|jpg|jpeg|png|gif|ico)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+    <FilesMatch "^(robots\.txt|llms\.txt|index\.md|sitemap.*\.xml|catalogo\.json|server-card\.json)$">
+        Header set Cache-Control "public, max-age=3600, must-revalidate"
+    </FilesMatch>
+    <Files "index.html">
+        Header append Link "</llms.txt>; rel=\"describedby\"; type=\"text/markdown\""
+        Header append Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\""
+        Header append Link "</catalogo.json>; rel=\"alternate\"; type=\"application/json\""
+        Header append Vary Accept
+    </Files>
+    <FilesMatch "\.html$">
+        Header set Cache-Control "public, max-age=300, must-revalidate"
+    </FilesMatch>
 </IfModule>

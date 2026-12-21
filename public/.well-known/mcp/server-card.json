@@ -1,0 +1,88 @@
+{
+  "$schema": "https://modelcontextprotocol.io/schemas/server-card/v1.json",
+  "protocolVersion": "2025-06-18",
+  "name": "cronicas-del-enigma-childlyfe",
+  "version": "1.0.0",
+  "title": "Las Crónicas del Enigma — Portal Interactivo (ChildLyfe)",
+  "description": "Catálogo estructurado y aventuras gráficas interactivas con códigos QR de la colección Las Crónicas del Enigma de ChildLyfe (ChildLyfe Designs, 8 a 12 años, política Zero-Data Kids).",
+  "endpoint": "https://cronicas-del-enigma.childlyfe.com/catalogo.json",
+  "websiteUrl": "https://cronicas-del-enigma.childlyfe.com/",
+  "documentationUrl": "https://cronicas-del-enigma.childlyfe.com/llms.txt",
+  "serverInfo": {
+    "name": "cronicas-del-enigma-childlyfe",
+    "title": "Las Crónicas del Enigma · ChildLyfe",
+    "version": "1.0.0",
+    "websiteUrl": "https://cronicas-del-enigma.childlyfe.com/"
+  },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://cronicas-del-enigma.childlyfe.com/catalogo.json"
+  },
+  "authentication": {
+    "required": false
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    },
+    "prompts": {
+      "listChanged": false
+    }
+  },
+  "tools": [
+    {
+      "name": "list_books",
+      "description": "Devuelve el catálogo de libros de la colección Las Crónicas del Enigma (ChildLyfe), incluyendo disponibilidad, formatos oficiales en Amazon (ASIN/ISBN) y enlaces.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_book_details",
+      "description": "Obtiene la ficha detallada, formatos en Amazon, nota pedagógica y política Zero-Data Kids de un libro de Las Crónicas del Enigma por su id.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "bookId": {
+            "type": "string",
+            "description": "Identificador del libro (por ejemplo: el-misterio-del-reloj-de-ceniciento)."
+          }
+        },
+        "required": ["bookId"],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "resources": [
+    {
+      "uri": "https://cronicas-del-enigma.childlyfe.com/catalogo.json",
+      "name": "Catálogo Las Crónicas del Enigma (JSON)",
+      "mimeType": "application/json",
+      "description": "Catálogo estructurado de la colección con formatos oficiales, ISBN-13, ASIN, precios orientativos y enlaces a Amazon.es y Amazon.com."
+    },
+    {
+      "uri": "https://cronicas-del-enigma.childlyfe.com/llms.txt",
+      "name": "Índice GEO Las Crónicas del Enigma (llms.txt)",
+      "mimeType": "text/markdown",
+      "description": "Resumen estructurado en Markdown de Las Crónicas del Enigma para buscadores generativos y agentes de IA."
+    },
+    {
+      "uri": "https://cronicas-del-enigma.childlyfe.com/index.md",
+      "name": "Portada en Markdown (index.md)",
+      "mimeType": "text/markdown",
+      "description": "Representación en Markdown de la portada del portal interactivo."
+    },
+    {
+      "uri": "https://childlyfe.com/catalogo.json",
+      "name": "Catálogo completo ChildLyfe Editorial (JSON)",
+      "mimeType": "application/json",
+      "description": "Catálogo general de ChildLyfe Editorial en el dominio principal childlyfe.com."
+    }
+  ]
+}
