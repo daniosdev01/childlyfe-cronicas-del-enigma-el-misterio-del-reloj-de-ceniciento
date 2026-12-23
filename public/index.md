@@ -21,9 +21,9 @@ Cuando las agujas del viejo Reloj de Ceniciento dejan de moverse exactamente a m
 - **Extensión:** 78 páginas · Idioma: español
 
 ### Formatos oficiales en Amazon (PVP orientativo)
-- **Tapa blanda (17,90 €)** — ASIN: `B0HWY4BL8S` · ISBN-13: `9798153742373` · 15,24 × 0,46 × 22,86 cm · 78 págs.
+- **Tapa blanda (Oferta 14,87 € hasta el 31 ene. 2027 · PVP original 17,90 € desde el 1 feb.)** — ASIN: `B0HWY4BL8S` · ISBN-13: `9798153742373` · 15,24 × 0,46 × 22,86 cm · 78 págs.
   - [Amazon.es](https://www.amazon.es/dp/B0HWY4BL8S) · [Amazon.com](https://www.amazon.com/dp/B0HWY4BL8S)
-- **Tapa dura (21,99 €)** — ASIN: `B0HWY17RQD` · ISBN-13: `9798146088778` · 15,84 × 0,97 × 23,46 cm · 78 págs.
+- **Tapa dura (Oferta 17,83 € hasta el 31 ene. 2027 · PVP original 21,99 € desde el 1 feb.)** — ASIN: `B0HWY17RQD` · ISBN-13: `9798146088778` · 15,84 × 0,97 × 23,46 cm · 78 págs.
   - [Amazon.es](https://www.amazon.es/dp/B0HWY17RQD) · [Amazon.com](https://www.amazon.com/dp/B0HWY17RQD)
 - **eBook Kindle (4,99 $ USD)** — ASIN: `B0HTRZZ2PF`
   - [Amazon.es](https://www.amazon.es/dp/B0HTRZZ2PF) · [Amazon.com](https://www.amazon.com/dp/B0HTRZZ2PF)

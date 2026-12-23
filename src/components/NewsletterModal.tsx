@@ -51,7 +51,7 @@ export const NewsletterModal: React.FC<NewsletterModalProps> = ({
             ¡No te pierdas la saga de Las Crónicas del Enigma!
           </h2>
           <p className="font-serif-book text-sm text-[#5A2A27] leading-snug">
-            <strong>Solo para padres, madres o tutores legales (mayores de 14 años):</strong> suscríbete para recibir novedades de la saga, o entra directamente como invitado sin facilitar ningún dato.
+            El juego interactivo es abierto y sin registro. Si eres <strong>madre, padre o tutor legal</strong>, puedes dejar tu correo opcionalmente para avisarte cuando salga el Libro 2, o entrar directamente a jugar.
           </p>
         </div>
 
@@ -89,7 +89,7 @@ export const NewsletterModal: React.FC<NewsletterModalProps> = ({
           className="parchment-card hover:bg-[#EFE4CC] min-h-[44px] w-full px-4 rounded-xl font-bold text-sm text-[#2C1E1A] flex items-center justify-center gap-2 cursor-pointer transition-colors"
         >
           <UserRound className="w-4 h-4 text-[#5A2A27]" />
-          <span>Continuar como invitado</span>
+          <span>Entrar a jugar sin registro</span>
         </button>
       </div>
     </div>

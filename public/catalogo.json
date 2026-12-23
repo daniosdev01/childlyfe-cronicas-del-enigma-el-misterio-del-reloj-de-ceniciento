@@ -7,7 +7,7 @@
   "websiteUrl": "https://childlyfe.com/",
   "seriesAmazonEsUrl": "https://www.amazon.es/dp/B0HWMMQXP8",
   "seriesAmazonComUrl": "https://www.amazon.com/dp/B0HWMMQXP8",
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-23",
   "books": [
     {
       "id": "el-misterio-del-reloj-de-ceniciento",
@@ -29,7 +29,9 @@
       "editions": [
         {
           "format": "Tapa blanda",
-          "price": "17.90",
+          "price": "14.87",
+          "regularPrice": "17.90",
+          "promoValidUntil": "2027-01-31",
           "currency": "EUR",
           "asin": "B0HWY4BL8S",
           "isbn13": "9798153742373",
@@ -39,7 +41,9 @@
         },
         {
           "format": "Tapa dura",
-          "price": "21.99",
+          "price": "17.83",
+          "regularPrice": "21.99",
+          "promoValidUntil": "2027-01-31",
           "currency": "EUR",
           "asin": "B0HWY17RQD",
           "isbn13": "9798146088778",

@@ -19,12 +19,17 @@ import { CharacterPortrait, SealFragmentIcon } from '../components/Portraits';
 interface BookFormatEdition {
   label: string;
   price: string;
+  promoPrice?: string;
+  promoDiscount?: string;
+  promoUntil?: string;
   asin: string;
   isbn?: string;
   specs?: string;
   amazonEsUrl: string;
   amazonComUrl: string;
 }
+
+const LAUNCH_PROMO_UNTIL = '2027-02-01T00:00:00+01:00';
 
 interface BookEntry {
   id: string;
@@ -44,6 +49,9 @@ const BOOK_1_EDITIONS: BookFormatEdition[] = [
   {
     label: 'Tapa blanda',
     price: '17,90 €',
+    promoPrice: '14,87 €',
+    promoDiscount: '-17%',
+    promoUntil: LAUNCH_PROMO_UNTIL,
     asin: 'B0HWY4BL8S',
     isbn: '9798153742373',
     specs: '15,24 × 0,46 × 22,86 cm · 78 págs.',
@@ -53,6 +61,9 @@ const BOOK_1_EDITIONS: BookFormatEdition[] = [
   {
     label: 'Tapa dura',
     price: '21,99 €',
+    promoPrice: '17,83 €',
+    promoDiscount: '-19%',
+    promoUntil: LAUNCH_PROMO_UNTIL,
     asin: 'B0HWY17RQD',
     isbn: '9798146088778',
     specs: '15,84 × 0,97 × 23,46 cm · 78 págs.',
@@ -411,57 +422,87 @@ export default function PortalApp() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {BOOK_1_EDITIONS.map((ed) => (
-              <div
-                key={ed.asin}
-                className="parchment-card rounded-xl p-4 flex flex-col justify-between gap-3"
-              >
-                <div className="flex flex-col gap-1">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <h3 className="font-display font-bold text-base text-[#2C1E1A]">
-                      {ed.label}
-                    </h3>
-                    <span className="font-display font-bold text-sm text-[#5A2A27] tabular-nums">
-                      {ed.price}
-                    </span>
-                  </div>
-                  <p className="text-xs font-serif-book text-[#5A2A27]/90">
-                    ASIN: <span className="font-mono">{ed.asin}</span>
-                    {ed.isbn ? (
-                      <>
-                        <br />
-                        ISBN-13: <span className="font-mono">{ed.isbn}</span>
-                      </>
-                    ) : null}
-                  </p>
-                  {ed.specs && (
-                    <p className="text-[11px] text-[#5A2A27]/80">{ed.specs}</p>
-                  )}
-                </div>
+          {Date.now() < Date.parse(LAUNCH_PROMO_UNTIL) && (
+            <div className="rounded-xl px-4 py-2.5 bg-[#FEF2F2] border border-[#DC2626]/30 text-[#7F1D1D] text-xs sm:text-sm font-serif-book leading-relaxed">
+              <strong className="font-display">🔥 Oferta especial de lanzamiento:</strong> Tapa blanda y Tapa dura rebajadas en Amazon hasta el 31 de enero.{' '}
+              <strong>Volverán a su precio original el 1 de febrero.</strong>
+            </div>
+          )}
 
-                <div className="flex items-center gap-2 pt-1">
-                  <a
-                    href={ed.amazonEsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="brass-btn flex-1 min-h-[38px] px-2.5 py-1.5 rounded-lg font-display font-bold text-xs flex items-center justify-center gap-1 no-underline"
-                  >
-                    <span>Amazon.es</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                  <a
-                    href={ed.amazonComUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="parchment-panel hover:bg-[#EFE4CC] flex-1 min-h-[38px] px-2.5 py-1.5 rounded-lg font-semibold text-xs text-[#2C1E1A] flex items-center justify-center gap-1 no-underline"
-                  >
-                    <span>Amazon.com</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {BOOK_1_EDITIONS.map((ed) => {
+              const hasActivePromo = Boolean(
+                ed.promoPrice && ed.promoUntil && Date.now() < Date.parse(ed.promoUntil),
+              );
+              return (
+                <div
+                  key={ed.asin}
+                  className="parchment-card rounded-xl p-4 flex flex-col justify-between gap-3"
+                >
+                  <div className="flex flex-col gap-1">
+                    <div className="flex items-baseline justify-between gap-2 flex-wrap">
+                      <h3 className="font-display font-bold text-base text-[#2C1E1A]">
+                        {ed.label}
+                      </h3>
+                      <div className="flex items-baseline gap-1.5 tabular-nums">
+                        {hasActivePromo ? (
+                          <>
+                            <del className="font-display text-xs text-[#5A2A27]/60 line-through">
+                              {ed.price}
+                            </del>
+                            <span className="font-display font-bold text-sm text-[#B91C1C]">
+                              {ed.promoPrice}
+                            </span>
+                            {ed.promoDiscount && (
+                              <span className="px-1.5 py-0.5 rounded-full bg-[#FEE2E2] text-[#991B1B] font-display font-bold text-[10px]">
+                                {ed.promoDiscount}
+                              </span>
+                            )}
+                          </>
+                        ) : (
+                          <span className="font-display font-bold text-sm text-[#5A2A27]">
+                            {ed.price}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    <p className="text-xs font-serif-book text-[#5A2A27]/90">
+                      ASIN: <span className="font-mono">{ed.asin}</span>
+                      {ed.isbn ? (
+                        <>
+                          <br />
+                          ISBN-13: <span className="font-mono">{ed.isbn}</span>
+                        </>
+                      ) : null}
+                    </p>
+                    {ed.specs && (
+                      <p className="text-[11px] text-[#5A2A27]/80">{ed.specs}</p>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-2 pt-1">
+                    <a
+                      href={ed.amazonEsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="brass-btn flex-1 min-h-[38px] px-2.5 py-1.5 rounded-lg font-display font-bold text-xs flex items-center justify-center gap-1 no-underline"
+                    >
+                      <span>Amazon.es</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                    <a
+                      href={ed.amazonComUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="parchment-panel hover:bg-[#EFE4CC] flex-1 min-h-[38px] px-2.5 py-1.5 rounded-lg font-semibold text-xs text-[#2C1E1A] flex items-center justify-center gap-1 no-underline"
+                    >
+                      <span>Amazon.com</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
 
